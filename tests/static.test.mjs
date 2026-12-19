@@ -54,6 +54,29 @@ test('the repository root is an installable DeepSeek Harness bundle', async () =
   assert.match(await text('plugin/client.js'), /__ModuleLoader__\.load\(\{ id: "open-sea-skin"/)
 })
 
+test('Harness can resolve the offline plugin card and both localized detail pages', async () => {
+  const pkg = JSON.parse(await text('package.json'))
+  assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
+  for (const entry of ['locale/*.json', 'detail', pkg.icon.slice(2)]) {
+    assert.ok(pkg.files.includes(entry), entry)
+  }
+  assert.ok((await bytes(pkg.icon)).length <= 256 * 1024)
+  for (const lang of ['zh', 'en']) {
+    const { meta } = JSON.parse(await text(`locale/${lang}.json`))
+    assert.match(meta.title, /Open Sea/)
+    assert.ok(meta.description.trim())
+    assert.equal(meta.detail, `detail/${lang}.md`)
+    const markdown = await text(meta.detail)
+    const images = [...markdown.matchAll(/!\[[^\]]+\]\(([^)]+)\)/g)].map(match => match[1])
+    assert.deepEqual(images, ['./ocean.avif', './workspace.webp'])
+    for (const image of images) {
+      const data = await bytes(`detail/${image}`)
+      assert.ok(data.length > 0 && data.length <= 5 * 1024 * 1024)
+      if (image.endsWith('.avif')) assert.equal(data.toString('ascii', 4, 12), 'ftypavis')
+    }
+  }
+})
+
 test('vendored three.js is local, patched and licensed', async () => {
   const webgpu = await text('shared/vendor/three.webgpu.js')
   const controls = await text('shared/vendor/addons/controls/OrbitControls.js')
