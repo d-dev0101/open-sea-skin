@@ -1,6 +1,6 @@
 // GENERATED from shared sources. Run npm run build after editing shared sources.
 {
-const OPEN_SEA_VERSION = "1.2.10";
+const OPEN_SEA_VERSION = "1.2.11";
 // Open Sea Skin shared host-page controller.
 //
 // This file intentionally has no import/export statements: the release build

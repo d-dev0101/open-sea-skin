@@ -2,6 +2,11 @@
 
 All notable changes to Open Sea Skin are documented here.
 
+## 1.2.11 — 2026-12-19
+
+- 官方 Harness 插件卡片使用原版海浪图标和中英文简介。详情页展示动态海面、深浅色界面对比和常用设置，预览随包提供，不需要联网加载图片。
+- Add localized plugin cards and an offline animated preview to Harness. The skin, settings and browser extension behavior are unchanged.
+
 ## 1.2.10 — 2026-12-19
 
 - 新增「节能模式」开关，适合兼跑本地模型或觉得界面卡顿的用户。启用后最高 20 FPS、渲染像素比最高 0.75，降低网格密度并跳过泛光，继续显示动态海浪。扩展将节能偏好保存在当前设备。（#33、#28）
