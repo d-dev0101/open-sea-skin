@@ -15,13 +15,14 @@ const adapter = String.raw`
     sea: 'ossSea',
     time: 'ossTime',
     glass: 'ossGlass',
-    autoCycle: 'ossAutoCycle',
+    autoCycle: 'ossAutoCycle', eco: 'ossEco',
   });
 
   function readSetting(key, fallback) {
     try {
       const value = localStorage.getItem(KEYS[key]);
       if (value === null) return fallback;
+      if (key === 'eco') return value === 'true';
       if (key === 'enabled' || key === 'autoCycle') return value !== 'false';
       return Number(value);
     } catch {
@@ -42,6 +43,7 @@ const adapter = String.raw`
           time: readSetting('time', defaults.time),
           glass: readSetting('glass', defaults.glass),
           autoCycle: readSetting('autoCycle', defaults.autoCycle),
+          eco: readSetting('eco', defaults.eco),
         }),
         set: async (patch) => {
           try {

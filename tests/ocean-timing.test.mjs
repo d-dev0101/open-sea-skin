@@ -12,7 +12,7 @@ const visibilityHandler = source.slice(
   source.indexOf('// --- initialize the GPU'),
 )
 
-function createHarness({ low = false, reduced = false, skin = true } = {}) {
+function createHarness({ low = false, reduced = false, eco = false, skin = true } = {}) {
   let now = 1000
   let onVisibility
   let renderCount = 0
@@ -33,7 +33,7 @@ function createHarness({ low = false, reduced = false, skin = true } = {}) {
     ({ animate, applyFallbackBudget,
       state: () => ({ scale: renderScale, cap: FRAME_RATE_CAP, pixelCap: PIXEL_RATIO_CAP, elapsed: uTime.value })
     })`, {
-    REDUCED_MOTION: reduced, LOW_END_DEVICE: low, SKIN: skin,
+    REDUCED_MOTION: reduced, LOW_END_DEVICE: low, ECO_MODE: eco, SKIN: skin,
     performance: { now: () => now },
     window: { devicePixelRatio: 2, innerWidth: 1440, innerHeight: 900 },
     document: doc, uTime: { value: 0 }, manualTimeOfDay: true, fpsReadout: null,
@@ -91,4 +91,15 @@ test('WebGL fallback respects reduced motion and enforces each selected frame bu
     assert.ok(renderer.renderCount <= (reduced ? 201 : 301), 'fallback must respect its frame cap')
     assert.ok(renderer.state().scale > 0.6, 'fallback can recover from its conservative starting resolution')
   }
+})
+
+test('Eco keeps its lower frame and pixel limits after a backend fallback', () => {
+  const renderer = createHarness({ eco: true })
+  assert.equal(renderer.state().cap, 20)
+  assert.equal(renderer.state().pixelCap, 0.75)
+  renderer.applyFallbackBudget()
+  assert.equal(renderer.state().cap, 20)
+  assert.equal(renderer.state().pixelCap, 0.75)
+  renderer.tick(10000, 120)
+  assert.ok(renderer.renderCount >= 190 && renderer.renderCount <= 201)
 })

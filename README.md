@@ -22,13 +22,13 @@
 
 ## 🛠️ 当前维护状态
 
-**🛠️ GitHub 修复版 v1.2.9（npm 发布待完成）。** 本次新增面板版本检查与更新提示，并包含输入区叠色和后台恢复修复；需要这些功能，可按[本地包步骤](docs/install.zh.md#下载本地包备用)安装 GitHub 版本。
+**🛠️ GitHub 修复版 v1.2.10（npm 发布待完成）。** 本次新增「节能模式」，并包含面板更新提示、输入区叠色和后台恢复修复；需要这些功能，可按[本地包步骤](docs/install.zh.md#下载本地包备用)安装 GitHub 版本。
 
-**📦 npm 推荐安装仍为 v1.2.7**，官方源与中国大陆镜像均可用，包含浅色面板、侧栏叠色和聊天卡片透明度修复。下方包名可直接复制；不要把它改成尚未发布到 npm 的 `1.2.9`。
+**📦 npm 推荐安装仍为 v1.2.7**，官方源与中国大陆镜像均可用，包含浅色面板、侧栏叠色和聊天卡片透明度修复。下方包名可直接复制；不要把它改成尚未发布到 npm 的 `1.2.10`。
 
-🔎 **2026-11-21 已核对官方 Harness 0.2.2-rc.5。** GitHub 1.2.9 在官方 macOS 包内的隔离 Web 环境通过安装、动态海洋、控件与卸载检查。从 Web 界面启用后若未出现海洋，请重启 Web 服务。[查看兼容性记录 →](docs/compatibility.md)
+🔎 **2026-12-19 已核对官方 Harness 0.3.0-rc.4。** GitHub 1.2.10 在官方 macOS 包内的隔离 Web 环境通过安装、启用、动态海洋、节能模式与卸载检查。[查看兼容性记录 →](docs/compatibility.md)
 
-🔔 想用更新按钮或修复已有对话的输入区叠色？[下载 1.2.9 压缩包](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.9/open-sea-skin-1.2.9.tgz)，再按[本地包步骤](docs/install.zh.md#下载本地包备用)安装。两个公共 npm 源目前都是 1.2.7。
+🔔 想用节能模式、更新按钮或输入区修复？[下载 1.2.10 压缩包](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.10/open-sea-skin-1.2.10.tgz)，再按[本地包步骤](docs/install.zh.md#下载本地包备用)安装。两个公共 npm 源目前都是 1.2.7。
 
 ## 🚀 官方客户端，三步开始
 
@@ -149,7 +149,7 @@ open-sea-skin@1.2.7
 | **🇨🇳 中国大陆镜像源** | `https://registry.npmmirror.com` | 大陆网络可尝试；镜像同步可能晚于官方源。 |
 | **🏢 自定义地址** | 填你使用的 **npm registry** 完整地址；也可填 `https://registry.npmjs.org` 使用官方源 | 适合企业/内网代理。它不是额外的固定公共镜像，需要能访问或代理 `open-sea-skin`。 |
 
-📦 **当前 npm 官方源与大陆镜像均提供 1.2.7**，其下载包已核对，与 GitHub 的 v1.2.7 Release 一致。**v1.2.9 暂仅提供 GitHub 包，npm 发布待完成**；需要本次修复时按[本地包安装步骤](docs/install.zh.md#下载本地包备用)安装。选择镜像不会加速另行粘贴的 GitHub URL。
+📦 **当前 npm 官方源与大陆镜像均提供 1.2.7**，其下载包已核对，与 GitHub 的 v1.2.7 Release 一致。**v1.2.10 暂仅提供 GitHub 包，npm 发布待完成**；需要本次修复时按[本地包安装步骤](docs/install.zh.md#下载本地包备用)安装。选择镜像不会加速另行粘贴的 GitHub URL。
 
 🛟 遇到 404 / 找不到版本，先换官方源；自定义源出现 401 / 403，请按该源要求登录。[更详细的源选择与排错 →](docs/install.zh.md#三种安装源如何填写)
 
@@ -158,7 +158,7 @@ open-sea-skin@1.2.7
 #### 🔄 更新、暂停与卸载
 
 - **npm 安装的插件：** Harness **0.2.2-rc.1 起**可在「插件 → Open Sea 详情」点击 **「更新到…」**，也可在「版本」中「重新检查」，然后确认更新；不必先卸载。更新只会找到安装源中已发布的版本，**目前是 1.2.7**。
-- **旧版 Harness / 本地包安装：** 没有更新入口，或需要安装尚未发布到 npm 的 **1.2.9** 时，再卸载旧版并按[本地包步骤](docs/install.zh.md#下载本地包备用)安装。Git / URL / 本地包安装不使用上述 npm 版本更新入口。[官方更新说明 →](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.1)
+- **旧版 Harness / 本地包安装：** 没有更新入口，或需要安装尚未发布到 npm 的 **1.2.10** 时，再卸载旧版并按[本地包步骤](docs/install.zh.md#下载本地包备用)安装。Git / URL / 本地包安装不使用上述 npm 版本更新入口。[官方更新说明 →](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.1)
 - **暂时关闭：** 在皮肤面板关闭海洋，或在「插件」页停用 Open Sea。
 - **完整卸载：** 在「插件」页找到 Open Sea，选择卸载。无需运行 Web 卸载命令。
 
@@ -187,7 +187,7 @@ dsh plugin --profile web add open-sea-skin@1.2.7
 
 适用于在浏览器中打开的本机 Harness，Windows / Mac 均可使用。
 
-1. [下载扩展 ZIP](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.9/open-sea-skin-extension-v1.2.9.zip)，先解压。
+1. [下载扩展 ZIP](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.10/open-sea-skin-extension-v1.2.10.zip)，先解压。
 2. 打开 `chrome://extensions` 或 `edge://extensions`，开启 **「开发者模式」**。
 3. 点击 **「加载已解压的扩展程序」**，选择包含 `manifest.json` 的目录。
 4. 回到 `127.0.0.1` 或 `localhost` 上的 Harness 页面，刷新一次。
@@ -267,7 +267,7 @@ curl -fsSL https://raw.githubusercontent.com/d-dev0101/open-sea-skin/main/instal
 <details>
 <summary><strong>是否保证兼容所有最新版 Harness / Desktop？</strong></summary>
 
-**2026-11-08 已在官方 Harness 0.2.2-rc.1 的隔离配置中验证安装、启用、真实 Web 页面加载、卸载与重启。** 更详细的外观回归和历史版本基线见下方记录。**这不等于完整原生桌面 GUI 或 Windows 端到端测试，也不是所有未来版本的兼容承诺。**
+**2026-12-19 已在官方 Harness 0.3.0-rc.4 的隔离 Web 配置中验证安装、启用、海洋与节能模式、卸载和重启。** 已验证的平台和原生桌面测试范围见下方记录。
 
 📋 [版本、测试方法、历史验证基线与未解决问题](docs/compatibility.md)。
 
@@ -278,7 +278,7 @@ curl -fsSL https://raw.githubusercontent.com/d-dev0101/open-sea-skin/main/instal
 <details>
 <summary><strong>会占用很多性能吗？聊天数据安全吗？</strong></summary>
 
-渲染器支持自适应分辨率、隐藏标签页暂停和减少动态效果。动态 3D 海洋仍会使用 GPU，建议先在官网用自己的设备体验。
+动态 3D 海洋会使用 GPU。如果同时跑本地模型或感到界面卡顿，打开左下角「海洋皮肤设置」→「节能模式」（v1.2.10 起）。节能档以最高 20 FPS 渲染，降低分辨率并关闭泛光，保留动态海浪。如果仍卡顿，可在同一个面板关闭「启用海洋皮肤」。
 
 皮肤不收集或上传聊天数据；扩展权限仅用于存储设置和访问本地 Harness。这描述的是 Open Sea，不代表宿主应用自身的数据处理行为。[隐私与权限说明 →](docs/privacy.md)
 

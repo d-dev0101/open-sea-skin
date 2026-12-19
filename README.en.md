@@ -22,13 +22,13 @@
 
 ## 🛠️ Maintenance status
 
-**🛠️ GitHub fix release v1.2.9 — npm publication pending.** Adds version checks and update notices to the skin panel, including the existing composer-background and scheduler fixes. To get these fixes now, follow the [local-package steps](docs/dsh-plugin.md#local-package-fallback).
+**🛠️ GitHub fix release v1.2.10 — npm publication pending.** Adds Eco mode to the skin panel alongside earlier update notices, composer and resume fixes. To get these fixes now, follow the [local-package steps](docs/dsh-plugin.md#local-package-fallback).
 
-**📦 The recommended npm package remains v1.2.7**, available from both the official registry and mainland China mirror. It includes the light controls, stacked sidebar and conversation-surface fixes. Copy the package name below; do not replace its version with `1.2.9` until that version is published to npm.
+**📦 The recommended npm package remains v1.2.7**, available from both the official registry and mainland China mirror. It includes the light controls, stacked sidebar and conversation-surface fixes. Copy the package name below; do not replace its version with `1.2.10` until that version is published to npm.
 
-🔎 **Official Harness 0.2.2-rc.5 checked on November 21, 2026.** The GitHub 1.2.9 package passed installation, live ocean rendering, controls and removal in an isolated Web profile using the official macOS runtime. After enabling through the Web UI, restart the Web host if the ocean does not appear. [Compatibility details →](docs/compatibility.md)
+🔎 **Official Harness 0.3.0-rc.4 checked on December 19, 2026.** The GitHub 1.2.10 package passed installation, activation, live ocean, Eco mode and removal in an isolated Web profile using the official macOS runtime. [Compatibility details →](docs/compatibility.md)
 
-🔔 Want the update button or the conversation input fix now? [Download the 1.2.9 archive](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.9/open-sea-skin-1.2.9.tgz), then follow the [local-package steps](docs/dsh-plugin.md#local-package-fallback). Both public npm sources still serve 1.2.7.
+🔔 Want Eco mode, update notices or the conversation input fix now? [Download the 1.2.10 archive](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.10/open-sea-skin-1.2.10.tgz), then follow the [local-package steps](docs/dsh-plugin.md#local-package-fallback). Both public npm sources still serve 1.2.7.
 
 ## 🚀 Official Desktop in three steps
 
@@ -144,11 +144,11 @@ Wave size stays at 56 while the light moves from Midday to Dusk.
 | **🇨🇳 Mainland China mirror** | `https://registry.npmmirror.com` | An alternative for mainland networks; new versions may arrive later. |
 | **🏢 Custom address** | Your npm registry URL; `https://registry.npmjs.org` also works as a custom value | For a company/private proxy. This is an input option, not a third predefined public mirror; it must serve or proxy this package. |
 
-Both public registries currently serve **1.2.7**; its archive bytes were verified against the GitHub v1.2.7 Release. **v1.2.9 is available as a GitHub package while npm publication is pending.** Use the [local-package steps](docs/dsh-plugin.md#local-package-fallback) for the new fixes. Registry selection does not redirect a GitHub URL. For custom-registry 401/403 errors, follow that registry's authentication requirements.
+Both public registries currently serve **1.2.7**; its archive bytes were verified against the GitHub v1.2.7 Release. **v1.2.10 is available as a GitHub package while npm publication is pending.** Use the [local-package steps](docs/dsh-plugin.md#local-package-fallback) for the new fixes. Registry selection does not redirect a GitHub URL. For custom-registry 401/403 errors, follow that registry's authentication requirements.
 
 **Update an npm installation:** On Harness **0.2.2-rc.1 and later**, open **Plugins → Open Sea details → Update to…**; the **Versions** section also offers a check action. Confirm the update without uninstalling first. It only finds versions published to the selected registry: **currently 1.2.7**.
 
-**Older Harness or local-package installation:** If no update action is available, or you need the GitHub-only **1.2.9** fixes, remove the older package and follow the [local-package steps](docs/dsh-plugin.md#local-package-fallback). Git, URL and local-package installations do not use the npm version-update action. [Official release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.1).
+**Older Harness or local-package installation:** If no update action is available, or you need the GitHub-only **1.2.10** fixes, remove the older package and follow the [local-package steps](docs/dsh-plugin.md#local-package-fallback). Git, URL and local-package installations do not use the npm version-update action. [Official release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.1).
 
 **Disable:** turn off the ocean in the skin controls, or disable Open Sea in Plugins.
 **Uninstall:** remove Open Sea from Plugins. Web-profile commands do not remove Desktop plugins.
@@ -175,7 +175,7 @@ Restart your running `dsh web` process and reload the browser. This installs int
 
 For local Harness pages in a browser, on Windows or Mac.
 
-1. [Download the extension ZIP](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.9/open-sea-skin-extension-v1.2.9.zip) and unzip it.
+1. [Download the extension ZIP](https://github.com/d-dev0101/open-sea-skin/releases/download/v1.2.10/open-sea-skin-extension-v1.2.10.zip) and unzip it.
 2. Open `chrome://extensions` or `edge://extensions`; enable **Developer mode**.
 3. Choose **Load unpacked** and select the extracted folder containing `manifest.json`.
 4. Reload your Harness page on `127.0.0.1` or `localhost`.
@@ -308,6 +308,10 @@ Made for people who want a more personal DeepSeek Harness workspace. Feedback, b
 Project code is [MIT licensed](LICENSE). third-party code and fonts retain their own licenses; see [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 <p align="center"><a href="https://d-dev0101.github.io/open-sea-skin/"><strong>🌊 Find your sea — try the live demo</strong></a></p>
+
+## 🌿 Eco mode (v1.2.10+)
+
+If the interface stutters while running a local model, open **Skin settings → Eco mode**. It keeps the ocean moving, caps it at 20 FPS, and lowers the resolution and rendering effects. Turn off **Enable Open Sea skin** in the same panel to stop ocean rendering.
 
 ## 🔔 Update checks (v1.2.9+)
 

@@ -35,6 +35,7 @@ let currentDaylight = SKIN_TIME !== null ? SKIN_TIME : 55;
 const REDUCED_MOTION = typeof matchMedia === 'function'
   && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const QUALITY = SKIN_QUERY.get('quality') || 'auto';
+const ECO_MODE = SKIN && QUALITY === 'eco';
 const LOW_END_DEVICE = QUALITY === 'low' || (QUALITY === 'auto' && (
   (navigator.hardwareConcurrency || 8) <= 4
   || ('deviceMemory' in navigator && Number(navigator.deviceMemory) <= 4)
@@ -391,6 +392,9 @@ if (SKIN) {
     renderScale,
     reducedMotion: REDUCED_MOTION,
     lowEndDevice: LOW_END_DEVICE,
+    eco: ECO_MODE,
+    frameRateCap: FRAME_RATE_CAP,
+    pixelRatio: BASE_PIXEL_RATIO * renderScale,
   });
 }
 
@@ -416,12 +420,12 @@ let skinTimeWindow = 0;
 let firstFrameShown = false;
 let loopStarted = false;
 
-let PIXEL_RATIO_CAP = REDUCED_MOTION ? 0.9 : LOW_END_DEVICE ? 1.0 : 1.5;
+let PIXEL_RATIO_CAP = ECO_MODE ? 0.75 : REDUCED_MOTION ? 0.9 : LOW_END_DEVICE ? 1.0 : 1.5;
 let BASE_PIXEL_RATIO = Math.min(window.devicePixelRatio || 1, PIXEL_RATIO_CAP);
-let FRAME_RATE_CAP = REDUCED_MOTION ? 20 : LOW_END_DEVICE ? 30 : 60;
+let FRAME_RATE_CAP = ECO_MODE || REDUCED_MOTION ? 20 : LOW_END_DEVICE ? 30 : 60;
 let FRAME_MS = 1000 / FRAME_RATE_CAP;
-let TARGET_FPS = REDUCED_MOTION ? 18 : LOW_END_DEVICE ? 28 : SKIN ? 40 : 55;
-const MIN_SCALE = REDUCED_MOTION ? 0.5 : SKIN ? 0.5 : 0.55;
+let TARGET_FPS = ECO_MODE || REDUCED_MOTION ? 18 : LOW_END_DEVICE ? 28 : SKIN ? 40 : 55;
+const MIN_SCALE = ECO_MODE ? 0.4 : REDUCED_MOTION ? 0.5 : SKIN ? 0.5 : 0.55;
 let renderScale = 1;
 
 function applyResolutionScale(scale) {
@@ -539,7 +543,7 @@ async function boot() {
     // --- ocean --------------------------------------------------------------
     // 256x256 segments instead of 440x440: 66k verts vs 194k (~8 MB less
     // VRAM) with no visible difference — fine detail lives in the FBM normals.
-    const oceanSegments = LOW_END_DEVICE || REDUCED_MOTION ? 160 : 256;
+    const oceanSegments = ECO_MODE || LOW_END_DEVICE || REDUCED_MOTION ? 160 : 256;
     const oceanGeometry = new THREE.PlaneGeometry(420, 420, oceanSegments, oceanSegments);
     oceanGeometry.rotateX(-Math.PI / 2);
 
@@ -558,7 +562,7 @@ async function boot() {
     skyMaterial.depthWrite = false;
 
     const sky = new THREE.Mesh(new THREE.SphereGeometry(
-      4000, LOW_END_DEVICE ? 32 : 48, LOW_END_DEVICE ? 16 : 24,
+      4000, ECO_MODE || LOW_END_DEVICE ? 32 : 48, ECO_MODE || LOW_END_DEVICE ? 16 : 24,
     ), skyMaterial);
     sky.renderOrder = -1;
     sky.frustumCulled = false;
@@ -569,7 +573,7 @@ async function boot() {
     const scenePass = pass(scene, camera);
     const sceneColor = scenePass.getTextureNode('output');
     const bloomStrength = SKIN ? (LOW_END_DEVICE ? 0.18 : 0.28) : 0.4;
-    postProcessing.outputNode = sceneColor.add(bloom(sceneColor, bloomStrength, 0.3, 0.9));
+    postProcessing.outputNode = ECO_MODE ? sceneColor : sceneColor.add(bloom(sceneColor, bloomStrength, 0.3, 0.9));
 
     // --- orbit controls -----------------------------------------------------
     controls = new OrbitControls(camera, renderer.domElement);
