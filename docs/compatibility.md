@@ -1,10 +1,16 @@
 # 🔎 兼容性记录 / Compatibility
 
-最后核对：**2026-11-21**。本次 GitHub 版本：**1.2.9**；npm / 中国大陆镜像的已验证版本仍为 **1.2.7**，发布状态见 [README](../README.md)。
+最后核对：**2026-12-19**。本次 GitHub 版本：**1.2.10**；npm / 中国大陆镜像的已验证版本仍为 **1.2.7**，发布状态见 [README](../README.md)。
 
 ## 官方 Harness 更新了吗？
 
-截至 2026-11-21，官方 [Harness 0.2.2-rc.5](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.5) 已发布，`@deepseek-ai/dsh` 的 `latest` 和 `next` 均为 0.2.2-rc.5。本机官方 macOS 包也是该版本。其他平台请以客户端显示的实际版本为准。
+截至 2026-12-19，官方发布 [Harness 0.3.0-rc.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)，本机官方 macOS 包为同一版本。
+
+## 2026-12-19 官方 0.3.0-rc.4 回归
+
+- 在官方 macOS 包内的隔离 Web 配置中验证 1.2.9 和 1.2.10 的命令行安装、图形化添加并启用、海洋渲染、卸载与重启。Web 界面启用后可直接加载。
+- 1.2.10 另外验证节能模式切换、20 FPS 与像素比上限，以及浏览器扩展设置保存及重置。
+- 官方 Windows 原生窗口、Linux 双 V100 和本地模型并行的性能仍需要设备实测。节能模式限制渲染工作量，实际 GPU 占用取决于设备和工作负载。
 
 ## 2026-11-21 官方 0.2.2-rc.5 回归
 

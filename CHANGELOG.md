@@ -2,6 +2,12 @@
 
 All notable changes to Open Sea Skin are documented here.
 
+## 1.2.10 — 2026-12-19
+
+- 新增「节能模式」开关，适合兼跑本地模型或觉得界面卡顿的用户。启用后最高 20 FPS、渲染像素比最高 0.75，降低网格密度并跳过泛光，继续显示动态海浪。扩展将节能偏好保存在当前设备。（#33、#28）
+- 核对官方 Harness 0.3.0-rc.4。官方 macOS 包内的隔离 Web 运行环境已验证安装、启用、渲染、节能切换和卸载。[兼容性记录](docs/compatibility.md)
+- Add an opt-in Eco mode for the plugin and browser extension. The default sea appearance remains the same.
+
 ## 1.2.9 — 2026-11-13
 
 ### 新增 / Added

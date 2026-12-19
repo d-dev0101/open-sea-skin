@@ -80,12 +80,34 @@ async function extensionAcceptance() {
     assert.equal(state.manualTimeOfDay, true)
     assert.match(await page.locator('#__open-sea-skin-glass__').textContent(), /rgba\(255, 255, 255, 0\.65\)/)
 
+    const eco = panel.getByRole('checkbox', { name: 'Eco mode' })
+    await Promise.all([
+      page.waitForEvent('framenavigated', frame => frame.url().includes('quality=eco')),
+      eco.check(),
+    ])
+    const ecoState = await (await waitForOcean(page)).locator('body').evaluate(() => globalThis.__ossState())
+    assert.equal(ecoState.eco, true)
+    assert.equal(ecoState.frameRateCap, 20)
+    assert.ok(ecoState.pixelRatio <= 0.75)
+    assert.ok(Math.abs(ecoState.sea - 1.48) < 0.02)
+    assert.equal(ecoState.manualTimeOfDay, true)
+
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await waitForOcean(page)
+    const restoredOcean = await waitForOcean(page)
+    assert.equal(await restoredOcean.locator('body').evaluate(() => globalThis.__ossState().eco), true)
     await page.locator('#__open-sea-skin-btn__').click()
     assert.equal(await page.locator('#__open-sea-skin-panel__-sea-range').inputValue(), '82')
     assert.equal(await page.locator('#__open-sea-skin-panel__-time-range').inputValue(), '18')
     assert.equal(await page.locator('#__open-sea-skin-panel__-glass-range').inputValue(), '65')
+
+    assert.equal(await eco.isChecked(), true)
+    await Promise.all([
+      page.waitForEvent('framenavigated', frame => frame.url().includes('/skin.html?') && !frame.url().includes('quality=eco')),
+      panel.locator('.oss-reset').click(),
+    ])
+    const defaultOcean = await waitForOcean(page)
+    assert.equal(await defaultOcean.locator('body').evaluate(() => globalThis.__ossState().eco), false)
+    assert.equal(await eco.isChecked(), false)
 
     const genericPage = await context.newPage()
     const genericFailures = watchPageErrors(genericPage, 'generic-localhost')

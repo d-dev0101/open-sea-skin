@@ -31,24 +31,33 @@
             skinGlass: defaults.glass,
             skinAutoCycle: defaults.autoCycle,
           });
+          const { skinEco } = await chrome.storage.local.get({ skinEco: defaults.eco });
           return {
             enabled: stored.skinEnabled,
             sea: stored.skinSea,
             time: stored.skinTime,
             glass: stored.skinGlass,
             autoCycle: stored.skinAutoCycle,
+            eco: skinEco,
           };
         },
-        set: (patch) => chrome.storage.sync.set({
-          ...(patch.enabled === undefined ? {} : { skinEnabled: patch.enabled }),
-          ...(patch.sea === undefined ? {} : { skinSea: patch.sea }),
-          ...(patch.time === undefined ? {} : { skinTime: patch.time }),
-          ...(patch.glass === undefined ? {} : { skinGlass: patch.glass }),
-          ...(patch.autoCycle === undefined ? {} : { skinAutoCycle: patch.autoCycle }),
-        }),
+        set: (patch) => {
+          // Rendering budget is device-specific, so keep it out of sync storage.
+          const sync = {};
+          if (patch.enabled !== undefined) sync.skinEnabled = patch.enabled;
+          if (patch.sea !== undefined) sync.skinSea = patch.sea;
+          if (patch.time !== undefined) sync.skinTime = patch.time;
+          if (patch.glass !== undefined) sync.skinGlass = patch.glass;
+          if (patch.autoCycle !== undefined) sync.skinAutoCycle = patch.autoCycle;
+          return Promise.all([
+            Object.keys(sync).length ? chrome.storage.sync.set(sync) : null,
+            patch.eco === undefined ? null : chrome.storage.local.set({ skinEco: patch.eco }),
+          ]);
+        },
       },
       listen: (notify) => {
         const listener = (changes, area) => {
+          if (area === 'local' && changes.skinEco) notify({ eco: changes.skinEco.newValue });
           if (area !== 'sync') return;
           const patch = {};
           if (changes.skinEnabled) patch.enabled = changes.skinEnabled.newValue;

@@ -95,6 +95,25 @@ try {
   await page.waitForFunction(() => document.querySelector('.oss-updates')?.dataset.state === 'unsupported', null, { timeout: 15000 })
   assert.ok(await updateState.locator('.oss-update-guide').isVisible())
   const updates = { version: installedPackage.version, status: await updateState.getAttribute('data-state'), realHostApi: true }
+  const eco = page.locator('#__open-sea-skin-panel__-eco')
+  if (await eco.count()) {
+    await Promise.all([
+      page.waitForEvent('framenavigated', frame => frame.url().includes('quality=eco')),
+      eco.check(),
+    ])
+    const ecoOcean = await waitForOcean(page)
+    const ecoState = await ecoOcean.locator('body').evaluate(() => globalThis.__ossState())
+    assert.equal(ecoState.eco, true)
+    assert.equal(ecoState.frameRateCap, 20)
+    assert.ok(ecoState.pixelRatio <= 0.75)
+    assert.equal(await page.evaluate(() => localStorage.getItem('ossEco')), 'true')
+    await Promise.all([
+      page.waitForEvent('framenavigated', frame => frame.url().includes('/skin.html?') && !frame.url().includes('quality=eco')),
+      eco.uncheck(),
+    ])
+    const restoredOcean = await waitForOcean(page)
+    assert.equal(await restoredOcean.locator('body').evaluate(() => globalThis.__ossState().eco), false)
+  }
   await page.locator('#__open-sea-skin-btn__').evaluate(button => button.click())
   const content = await page.request.get(new URL('/open-sea-skin/ocean.js', url).href)
   assert.equal(content.status(), 200)

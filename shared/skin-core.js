@@ -20,6 +20,7 @@
     time: 55,
     glass: 72,
     autoCycle: true,
+    eco: false,
   });
 
   const COPY = Object.freeze({
@@ -31,8 +32,10 @@
       glass: '玻璃不透明度',
       enable: '启用海洋皮肤',
       autoCycle: '自动昼夜循环',
+      eco: '节能模式',
+      ecoNote: '减少海洋的 GPU 占用，适合同时运行本地模型。切换时会重载海面。',
       reset: '恢复默认',
-      resetNote: '恢复全部默认设置（波浪 45 / 日光 55 / 玻璃 72 / 自动循环开）',
+      resetNote: '恢复全部默认设置（波浪 45 / 日光 55 / 玻璃 72 / 自动循环开 / 节能关）',
       note: '调节即时生效并自动保存；手动设定「日光」后会停止自动昼夜循环。',
       version: '当前版本', check: '检查更新', checking: '正在检查…',
       updateIdle: '打开面板时检查更新', updateCurrent: '已是当前安装源的最新版',
@@ -51,8 +54,10 @@
       glass: 'Glass opacity',
       enable: 'Enable Open Sea skin',
       autoCycle: 'Automatic day cycle',
+      eco: 'Eco mode',
+      ecoNote: 'Reduce GPU work while running local models. Switching reloads the ocean.',
       reset: 'Reset to defaults',
-      resetNote: 'Restore all defaults (sea 45 / daylight 55 / glass 72 / auto cycle on)',
+      resetNote: 'Restore all defaults (sea 45 / daylight 55 / glass 72 / auto cycle on / Eco off)',
       note: 'Changes apply immediately and save automatically. Setting daylight manually stops the automatic day cycle.',
       version: 'Installed', check: 'Check updates', checking: 'Checking…',
       updateIdle: 'Checks when this panel opens', updateCurrent: 'Up to date for this source',
@@ -83,6 +88,7 @@
       time: clamp(raw.time, 0, 100, DEFAULTS.time),
       glass: clamp(raw.glass, 40, 90, DEFAULTS.glass),
       autoCycle: raw.autoCycle !== false,
+      eco: raw.eco === true,
     };
   }
 
@@ -245,6 +251,7 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
 #${IDS.panel} input[type='range']::-moz-range-track { height:3px; border-radius:2px; background:rgba(255,255,255,.2); }
 #${IDS.panel} input[type='range']::-moz-range-thumb { width:14px; height:14px; border:0; border-radius:50%; background:#8fe9e4; box-shadow:0 0 10px rgba(143,233,228,.75); }
 #${IDS.panel} .oss-note { margin-top:13px; font-size:10px; line-height:1.7; color:rgba(255,255,255,.6); }
+#${IDS.panel} .oss-eco-note { margin:0 0 13px; }
 #${IDS.panel} .oss-switch { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 #${IDS.panel} .oss-switch label { font-size:11px; color:rgba(255,255,255,.7); }
 #${IDS.panel} .oss-switch input[type='checkbox'] { width:15px; height:15px; margin:0; accent-color:#8fe9e4; cursor:pointer; }
@@ -281,6 +288,7 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
     let placementObserver = null;
     let placementFrame = 0;
     let updateView = () => {};
+    let syncSettings = () => {};
     let checkUpdates = () => {};
     let updateAbort = null;
     let updateSequence = 0;
@@ -370,10 +378,7 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
       }
     };
 
-    const mountOcean = () => {
-      const root = document.body || document.documentElement;
-      if (!root || document.getElementById(IDS.frame)) return false;
-      const frame = document.createElement('iframe');
+    const oceanUrl = () => {
       const query = new URLSearchParams({
         skin: '1',
         sea: String(state.sea),
@@ -381,8 +386,26 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
         auto: state.autoCycle ? '1' : '0',
         parentOrigin: location.origin,
       });
+      if (state.eco) query.set('quality', 'eco');
+      return `${options.assetUrl('skin.html')}?${query}`;
+    };
+
+    const updateOcean = () => {
+      const frame = document.getElementById(IDS.frame);
+      if (!ownsSurface || !frame) return;
+      if ((new URL(frame.src).searchParams.get('quality') === 'eco') !== state.eco) {
+        frame.src = oceanUrl();
+      } else {
+        postToOcean();
+      }
+    };
+
+    const mountOcean = () => {
+      const root = document.body || document.documentElement;
+      if (!root || document.getElementById(IDS.frame)) return false;
+      const frame = document.createElement('iframe');
       frame.id = IDS.frame;
-      frame.src = `${options.assetUrl('skin.html')}?${query}`;
+      frame.src = oceanUrl();
       frame.setAttribute('aria-hidden', 'true');
       frame.setAttribute('tabindex', '-1');
       frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:0;pointer-events:none;background:transparent;';
@@ -424,6 +447,8 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
         <div class="oss-row"><div class="oss-head"><label for="${IDS.panel}-glass-range">${copy.glass}</label><output class="oss-value" id="${IDS.panel}-glass" for="${IDS.panel}-glass-range"></output></div><input type="range" id="${IDS.panel}-glass-range" min="40" max="90" step="1" /></div>
         <div class="oss-row oss-switch"><label for="${IDS.panel}-enabled">${copy.enable}</label><input type="checkbox" id="${IDS.panel}-enabled" /></div>
         <div class="oss-row oss-switch"><label for="${IDS.panel}-cycle">${copy.autoCycle}</label><input type="checkbox" id="${IDS.panel}-cycle" /></div>
+        <div class="oss-row oss-switch"><label for="${IDS.panel}-eco">${copy.eco}</label><input type="checkbox" id="${IDS.panel}-eco" aria-describedby="${IDS.panel}-eco-note" /></div>
+        <p id="${IDS.panel}-eco-note" class="oss-note oss-eco-note">${copy.ecoNote}</p>
         <div class="oss-row"><button type="button" class="oss-reset">${copy.reset}</button></div>
         <p class="oss-note">${copy.resetNote}<br>${copy.note}</p>`;
 
@@ -438,9 +463,10 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
       const glassOut = panel.querySelector(`#${IDS.panel}-glass`);
       const enabledBox = panel.querySelector(`#${IDS.panel}-enabled`);
       const cycleBox = panel.querySelector(`#${IDS.panel}-cycle`);
+      const ecoBox = panel.querySelector(`#${IDS.panel}-eco`);
       const resetBtn = panel.querySelector('.oss-reset');
 
-      const syncUi = () => {
+      syncSettings = () => {
         seaRange.value = String(state.sea);
         timeRange.value = String(state.time);
         glassRange.value = String(state.glass);
@@ -449,8 +475,9 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
         glassOut.textContent = `${state.glass}%`;
         enabledBox.checked = state.enabled;
         cycleBox.checked = state.autoCycle;
+        ecoBox.checked = state.eco;
       };
-      syncUi();
+      syncSettings();
 
       if (options.updates) {
         const updates = options.updates;
@@ -525,11 +552,12 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
         button.setAttribute('aria-label', copy.button);
         panel.setAttribute('aria-label', copy.button);
         panel.querySelector('.oss-close').setAttribute('aria-label', copy.close);
-        for (const [suffix, key] of [['sea-range', 'sea'], ['time-range', 'time'], ['glass-range', 'glass'], ['enabled', 'enable'], ['cycle', 'autoCycle']]) {
+        for (const [suffix, key] of [['sea-range', 'sea'], ['time-range', 'time'], ['glass-range', 'glass'], ['enabled', 'enable'], ['cycle', 'autoCycle'], ['eco', 'eco']]) {
           panel.querySelector(`label[for="${IDS.panel}-${suffix}"]`).textContent = copy[key];
         }
         resetBtn.textContent = copy.reset;
-        panel.querySelector('.oss-note').replaceChildren(copy.resetNote, document.createElement('br'), copy.note);
+        panel.querySelector('.oss-eco-note').textContent = copy.ecoNote;
+        panel.querySelector('.oss-note:not(.oss-eco-note)').replaceChildren(copy.resetNote, document.createElement('br'), copy.note);
         timeOut.textContent = timeLabel(copy, state.time);
         updateView();
       };
@@ -571,13 +599,16 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
         void save({ autoCycle: state.autoCycle });
         postToOcean();
       });
+      on(ecoBox, 'change', () => {
+        void save({ eco: ecoBox.checked });
+        updateOcean();
+      });
       on(resetBtn, 'click', () => {
-        void save({ ...DEFAULTS }).then(() => {
-          syncUi();
-          updateGlass();
-          postToOcean();
-          applyEnabled();
-        });
+        void save({ ...DEFAULTS });
+        syncSettings();
+        applyEnabled();
+        updateGlass();
+        updateOcean();
       });
 
       on(button, 'click', () => setPanelOpen(!panelOpen));
@@ -612,6 +643,7 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
       updateAbort?.abort();
       updateView = () => {};
       checkUpdates = () => {};
+      syncSettings = () => {};
       panelOpen = false;
       placementObserver?.disconnect();
       placementObserver = null;
@@ -669,7 +701,8 @@ body[data-ds-dark-theme] :is([data-shortcut-modal="settings"], [role="dialog"], 
           state = normalize({ ...state, ...patch });
           applyEnabled();
           updateGlass();
-          postToOcean();
+          syncSettings();
+          updateOcean();
         });
         if (typeof dispose === 'function') controllerCleanups.push(dispose);
       }
