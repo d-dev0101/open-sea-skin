@@ -17,16 +17,22 @@ concurrency:
 
 jobs:
   publish:
+    if: github.repository == 'd-dev0101/open-sea-skin' && github.ref == 'refs/heads/main'
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.sha }}
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
+          package-manager-cache: false
       - name: Download and verify the existing GitHub package
         env:
           RELEASE_TAG: ${{ inputs.tag }}
@@ -47,15 +53,13 @@ jobs:
       - name: Publish the verified GitHub package only when the version is absent
         if: steps.registry.outputs.status == 'missing'
         run: |
-          npm publish ./release-audit/open-sea-skin.tgz --ignore-scripts --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          npm publish ./release-audit/open-sea-skin.tgz --ignore-scripts --access public --registry=https://registry.npmjs.org --provenance
       - name: Verify newly published registry bytes
         if: steps.registry.outputs.status == 'missing'
         env:
           RELEASE_TAG: ${{ inputs.tag }}
         run: node scripts/verify-release.mjs --registry release-audit/open-sea-skin.tgz "$RELEASE_TAG" release-audit
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: release-integrity-evidence
