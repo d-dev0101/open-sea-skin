@@ -100,12 +100,12 @@ test('post-publish verification waits for registry propagation, with a bounded f
   const result = await verifyRegistryRelease(bytes, tag, {
     fetchImpl: async url => {
       if (url.endsWith('.tgz')) return response(bytes);
-      return ++lookups < 3 ? response('not found', 404) : response(JSON.stringify(metadata));
+      return ++lookups < 30 ? response('not found', 404) : response(JSON.stringify(metadata));
     },
     wait: async ms => { waits.push(ms); },
   });
   assert.equal(result.status, 'present');
-  assert.deepEqual(waits, [5000, 5000]);
+  assert.deepEqual(waits, Array(29).fill(5000));
   await assert.rejects(verifyRegistryRelease(bytes, tag, {
     fetchImpl: async () => response('not found', 404), attempts: 2, wait: async () => {},
   }), /not visible/);
