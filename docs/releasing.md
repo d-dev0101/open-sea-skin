@@ -59,8 +59,12 @@ The root package is the prebuilt Desktop/Web bundle. The manual-only workflow
 asset and `SHA256SUMS`, verifies SHA-256 and the embedded package name/version,
 then publishes it. It neither builds nor repacks nor overwrites release assets.
 
-Configure the existing `NPM_TOKEN` secret with appropriate package publishing
-permissions, then dispatch the workflow with the release tag. A 404 for the
+Configure an [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/)
+for `open-sea-skin` once. Select GitHub Actions, repository
+`d-dev0101/open-sea-skin`, workflow `npm-publish.yml`, environment
+`npm-publish`, with direct publish access. Restrict that GitHub environment to
+the `main` branch. Dispatch the workflow on `main` with the release tag.
+It uses GitHub OIDC and does not read a stored npm token. A 404 for the
 exact npm version permits publishing. Authentication, network or service errors
 stop the job. If that npm version already exists, the workflow skips publishing
 and verifies that it is byte-identical. This makes recovery after a partially

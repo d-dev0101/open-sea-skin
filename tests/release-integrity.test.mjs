@@ -17,6 +17,10 @@ test('publish workflow uses an explicit local tarball path, not GitHub shorthand
   const workflow = readFileSync(new URL('../.github/workflows/npm-publish.yml', import.meta.url), 'utf8');
   assert.match(workflow, /npm publish \.\/release-audit\/open-sea-skin\.tgz/);
   assert.match(workflow, /gh release download/);
+  assert.match(workflow, /id-token: write/);
+  assert.ok(workflow.includes("github.ref == 'refs/heads/main'"));
+  assert.match(workflow, /environment: npm-publish/);
+  assert.doesNotMatch(workflow, /NPM_TOKEN|NODE_AUTH_TOKEN|pull_request_target/);
   assert.match(workflow, /tar -xOf[^\n]+package\/package\.json/);
   assert.match(workflow, /steps\.registry\.outputs\.status == 'missing'/);
   assert.doesNotMatch(workflow, /npm pack\b|npm run build|gh release upload|contents: write/);
