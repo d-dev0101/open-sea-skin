@@ -45,7 +45,8 @@ export function verifyRelease(expected, actual, integrity) {
 export async function verifyRegistryRelease(expected, tag, {
   allowMissing = false,
   fetchImpl = fetch,
-  attempts = 5,
+  // npm can acknowledge a publish several minutes before it becomes readable.
+  attempts = 61,
   wait = ms => new Promise(resolve => setTimeout(resolve, ms)),
 } = {}) {
   const version = versionFromTag(tag);
