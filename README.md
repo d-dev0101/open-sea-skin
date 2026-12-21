@@ -22,7 +22,12 @@
 
 ## 🤝 感谢 [ModelGo](https://modelgo.ai/) 赞助 Open Sea
 
-<a href="https://modelgo.ai/"><img src="docs/sponsors/modelgo-zh.webp" width="100%" alt="ModelGo 企业级大模型 API 服务 · DeepSeek V4.1 Flash (12.14) 5 折" /></a>
+<a href="https://modelgo.ai/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/sponsors/modelgo-zh.webp" />
+    <img src="docs/sponsors/modelgo-zh-motion.webp" width="100%" alt="ModelGo 企业级大模型 API 服务 · DeepSeek V4.1 Flash (12.14) 5 折" />
+  </picture>
+</a>
 
 ## 🛠️ 当前维护状态
 

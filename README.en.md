@@ -22,7 +22,12 @@
 
 ## 🤝 Thanks to [ModelGo](https://modelgo.ai/) for sponsoring Open Sea
 
-<a href="https://modelgo.ai/"><img src="docs/sponsors/modelgo-en.webp" width="100%" alt="ModelGo enterprise LLM API · 50% off DeepSeek V4.1 Flash (12.14)" /></a>
+<a href="https://modelgo.ai/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/sponsors/modelgo-en.webp" />
+    <img src="docs/sponsors/modelgo-en-motion.webp" width="100%" alt="ModelGo enterprise LLM API · 50% off DeepSeek V4.1 Flash (12.14)" />
+  </picture>
+</a>
 
 ## 🛠️ Maintenance status
 
