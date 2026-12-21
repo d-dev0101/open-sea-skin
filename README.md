@@ -20,6 +20,10 @@
 
 🎬 原有 Harness 实录 · 40% 玻璃不透明度 · [浅色、海浪与夕阳动图](#gallery) · [亲手调节官网效果](https://d-dev0101.github.io/open-sea-skin/)
 
+## 🤝 感谢 [ModelGo](https://modelgo.ai/) 赞助 Open Sea
+
+<a href="https://modelgo.ai/"><img src="docs/sponsors/modelgo-zh.webp" width="100%" alt="ModelGo 企业级大模型 API 服务 · DeepSeek V4.1 Flash (12.14) 5 折" /></a>
+
 ## 🛠️ 当前维护状态
 
 **🌅 [v1.2.11 插件详情预览](detail/zh.md)**　进入「插件 → Open Sea · 海洋皮肤」，看日光和海浪的动态演示，比较深浅色界面。图片随插件安装，离线也能看。

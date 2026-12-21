@@ -20,6 +20,10 @@
 
 🎬 Original Harness recording · 40% glass opacity · [Light mode, waves & sunset](#gallery) · [Try the interactive website](https://d-dev0101.github.io/open-sea-skin/)
 
+## 🤝 Thanks to [ModelGo](https://modelgo.ai/) for sponsoring Open Sea
+
+<a href="https://modelgo.ai/"><img src="docs/sponsors/modelgo-en.webp" width="100%" alt="ModelGo enterprise LLM API · 50% off DeepSeek V4.1 Flash (12.14)" /></a>
+
 ## 🛠️ Maintenance status
 
 **🌅 [Preview the v1.2.11 plugin page](detail/en.md)**　Open **Plugins → Open Sea · Ocean theme** for a moving ocean and a side-by-side look at light and dark modes. Both previews are bundled for offline viewing.
